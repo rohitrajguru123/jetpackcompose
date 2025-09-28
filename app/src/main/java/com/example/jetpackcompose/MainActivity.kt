@@ -68,7 +68,8 @@ class MainActivity : ComponentActivity() {
 
             if (isLoggedIn == null) {
                 SplashScreen(navController)
-            } else {
+            }
+            else {
                 ModalNavigationDrawer(
                     drawerState = drawerState,
                     drawerContent = {
@@ -77,22 +78,22 @@ class MainActivity : ComponentActivity() {
                 ) {
                     Scaffold(
                         modifier = Modifier.fillMaxSize(),
-                        topBar = {
-                            if (showNavigationBars) {
-                                TopAppBar(
-                                    title = { Text("Hola, Roberto \n 22 de Septiembre, 2023", fontSize = 15.sp) },
-                                    navigationIcon = {
-                                        IconButton(onClick = {
-                                            coroutineScope.launch {
-                                                drawerState.open()
-                                            }
-                                        }) {
-                                            Icon(Icons.Default.Menu, contentDescription = "Menu")
-                                        }
-                                    }
-                                )
-                            }
-                        },
+//                        topBar = {
+//                            if (showNavigationBars) {
+//                                TopAppBar(
+//                                    title = { Text("Hola, Roberto \n 22 de Septiembre, 2023", fontSize = 15.sp) },
+//                                    navigationIcon = {
+//                                        IconButton(onClick = {
+//                                            coroutineScope.launch {
+//                                                drawerState.open()
+//                                            }
+//                                        }) {
+//                                            Icon(Icons.Default.Menu, contentDescription = "Menu")
+//                                        }
+//                                    }
+//                                )
+//                            }
+//                        },
                         bottomBar = {
                             if (showNavigationBars) {
                                 BottomNavigationBar(navController)
@@ -102,7 +103,8 @@ class MainActivity : ComponentActivity() {
                         NavHost(
                             navController = navController,
                             startDestination = if (isLoggedIn == true)
-                                Screen.PassCheckScreen.rout
+//                                Screen.PassCheckScreen.rout
+                                Screen.Detials.rout
                             else
                                 Screen.Register.rout,
                             modifier = Modifier.padding(innerPadding)
